@@ -14,7 +14,7 @@ An OPDS 1.2 catalog that lets [Readest](https://readest.com) and other OPDS read
 
 ## Setup
 
-1. Choose the administrator name and password when installing; every route (OPDS, web UI, API) requires them. A master key is generated for you and encrypts secret settings.
+1. Choose the administrator name and password when installing; every route (OPDS, web UI, API) requires them. Also enter a master key (generate one with `openssl rand -base64 32`); it encrypts the secret settings and is never generated or replaced by an update. Keep it with your backups.
    The other install fields are optional; every setting (`BASE_URL`, `TRUST_PROXY`, `LIBGEN_MIRRORS`, `RECOMMEND_SOURCES`, `LEGADO_*`) can be changed later in the web UI under Admin, without a restart, and a value saved there overrides the install field.
 2. Sign in to the web UI at `http://<server>:8399`, and create a user or an app password for each reader.
 3. In Readest, add an OPDS catalog at `http://<server>:8399/opds` with those credentials.

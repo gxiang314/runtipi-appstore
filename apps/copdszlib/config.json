@@ -8,7 +8,7 @@
   "port": 8399,
   "categories": ["media", "utilities"],
   "description": "An OPDS 1.2 catalog that lets Readest and other OPDS readers search Library Genesis and download books directly. Searches expand Traditional/Simplified Chinese and partial titles and group each book's formats into one entry. The root catalog offers Douban, Open Library and Taiwan bestseller lists, and your own Legado book sources (with covers). The web UI has a download queue, user and app-password management, and an administrator page for environment settings.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "latest",
   "source": "https://github.com/gxiang314/cOPDSzlib",
   "exposable": true,
@@ -31,11 +31,12 @@
       "env_variable": "COPDS_PASS"
     },
     {
-      "type": "random",
+      "type": "password",
       "label": "Master key",
-      "min": 32,
+      "required": true,
+      "min": 16,
       "env_variable": "COPDS_MASTER_KEY",
-      "hint": "Generated once; encrypts secret settings stored in the database. Do not change it, or those settings become unreadable."
+      "hint": "Encrypts the secret settings (tokens, passwords) stored in the database. Generate one with: openssl rand -base64 32. Keep it: with a different key those settings become unreadable."
     },
     {
       "type": "url",
@@ -53,6 +54,6 @@
     }
   ],
   "created_at": 1793234158001,
-  "updated_at": 1797748740282,
+  "updated_at": 1797750660471,
   "min_tipi_version": "4.7.0"
 }
