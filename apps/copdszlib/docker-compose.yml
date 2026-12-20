@@ -15,5 +15,22 @@ services:
     x-runtipi:
       internal_port: 3000
       is_main: true
+  # Cloudflare WARP as a SOCKS5/HTTP proxy on copdszlib-warp:1080, reachable only inside this app.
+  # cOPDSzlib uses it once OUTBOUND_PROXY is set to socks5h://copdszlib-warp:1080 in Admin.
+  copdszlib-warp:
+    image: caomingjun/warp:2026.9.3927.0-2.12.0
+    environment:
+      - WARP_SLEEP=2
+    device_cgroup_rules:
+      - 'c 10:200 rwm'
+    cap_add:
+      - MKNOD
+      - AUDIT_WRITE
+      - NET_ADMIN
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv4.conf.all.src_valid_mark=1
+    volumes:
+      - ${APP_DATA_DIR}/warp:/var/lib/cloudflare-warp
 x-runtipi:
   schema_version: 2

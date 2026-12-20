@@ -20,4 +20,12 @@ An OPDS 1.2 catalog that lets [Readest](https://readest.com) and other OPDS read
 3. In Readest, add an OPDS catalog at `http://<server>:8399/opds` with those credentials.
 4. If you expose the app on a domain over HTTPS, set **Public base URL** so feed links use it.
 
+## Hiding the server's IP with Cloudflare WARP (optional)
+
+The app runs a second container, `copdszlib-warp`, with the official Cloudflare WARP client as a SOCKS5/HTTP proxy. It is only reachable inside this app, and nothing uses it until you turn it on:
+
+1. In the web UI, open Admin and set `OUTBOUND_PROXY` to `socks5h://copdszlib-warp:1080`. Every outbound request (Library Genesis, O'Reilly, Z-Library, Legado sources) then leaves through Cloudflare. If WARP is down, requests fail instead of falling back to the server's own IP.
+2. To check it, find the container with `docker ps --filter name=warp`, run `docker exec <name> curl -s --socks5-hostname 127.0.0.1:1080 https://cloudflare.com/cdn-cgi/trace` and look for `warp=on`.
+3. To stop using it, clear `OUTBOUND_PROXY`.
+
 The library database and download history are stored in the app data directory. Back it up together with the master key.
